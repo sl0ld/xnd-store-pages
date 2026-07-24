@@ -239,7 +239,7 @@ function App() {
   return (
     <main>
       <TopStrip />
-      <Header query={query} setQuery={setQuery} cartCount={cart.length} />
+      <Header query={query} setQuery={setQuery} cartCount={cart.length} openCatalog={openCatalog} />
       <MobileHeader
         query={query}
         setQuery={setQuery}
@@ -517,7 +517,7 @@ const homeCategories = [
     title: "أحدث التشكيلة",
     category: "الكل",
     image:
-      "https://images.unsplash.com/photo-1492447166138-50c3889fccb1?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=80",
   },
   {
     title: "قمصان",
@@ -529,13 +529,13 @@ const homeCategories = [
     title: "أحذية",
     category: "الكل",
     image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=700&q=80",
   },
   {
-    title: "شنط",
+    title: "جاكيتات",
     category: "الكل",
     image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
   },
   {
     title: "ملابس رياضية",
@@ -547,114 +547,165 @@ const homeCategories = [
     title: "ماركات",
     category: "الكل",
     image:
-      "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1542060748-10c28b62716f?auto=format&fit=crop&w=700&q=80",
   },
 ];
 
-const brandTiles = ["PUMA", "ADIDAS", "TOPSHOP", "MANGO", "NIKE", "ALDO"];
+const shoeTiles = [
+  {
+    brand: "Nike",
+    name: "Air Max",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    brand: "Adidas",
+    name: "Racer",
+    image: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    brand: "Puma",
+    name: "Court",
+    image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    brand: "New Balance",
+    name: "327",
+    image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    brand: "On",
+    name: "Cloud",
+    image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=700&q=80",
+  },
+];
+
+const brandTiles = ["PUMA", "ADIDAS", "NIKE", "VANS", "THE NORTH FACE", "NEW BALANCE"];
+
+const editorialTiles = [
+  {
+    title: "إطلالة نهاية الأسبوع",
+    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "أساسيات الدوام",
+    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "ستايل السفر",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "ملابس رياضية",
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
+  },
+];
 
 function HomePage({ products, openProduct, openCatalog, wishlist, toggleWishlist, addToCart }) {
+  const expandedProducts = [...products, ...products.slice(0, 4)];
+
   return (
     <section className="home-page">
-      <section className="home-hero" onClick={() => openCatalog("الكل")} role="button" tabIndex="0">
-        <img
-          src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1800&q=80"
-          alt=""
-        />
-        <div>
-          <p>وصل حديثا</p>
-          <h1>صيف مليان انتعاش</h1>
-          <span>خصومات مختارة حتى 60%</span>
-          <button onClick={(event) => {
-            event.stopPropagation();
-            openCatalog("الكل");
-          }}>تسوق الآن</button>
-        </div>
-      </section>
-
-      <section className="home-category-rail" aria-label="الأقسام">
-        {homeCategories.map((item) => (
-          <button key={item.title} onClick={() => openCatalog(item.category)}>
-            <img src={item.image} alt="" />
-            <span>{item.title}</span>
+      <div className="home-shell">
+        <section className="home-hero" onClick={() => openCatalog("الكل")} role="button" tabIndex="0">
+          <button className="carousel-arrow right" aria-label="التالي">
+            <ArrowLeft size={18} />
           </button>
-        ))}
-      </section>
+          <img
+            src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1800&q=80"
+            alt=""
+          />
+          <div>
+            <p>وصل حديثا</p>
+            <h1>تشكيلة رجالية جديدة وصلت</h1>
+            <span>خصومات مختارة حتى 60%</span>
+            <button onClick={(event) => {
+              event.stopPropagation();
+              openCatalog("الكل");
+            }}>تسوق الآن</button>
+          </div>
+          <button className="carousel-arrow left" aria-label="السابق">
+            <ArrowLeft size={18} />
+          </button>
+        </section>
 
-      <ProductRail
-        title="يوم التوفير"
-        subtitle="عروض محدودة على أكثر القطع طلبا"
-        products={products.slice(0, 4)}
-        openProduct={openProduct}
-        wishlist={wishlist}
-        toggleWishlist={toggleWishlist}
-        addToCart={addToCart}
-      />
-
-      <PromoBanner
-        title="خصم حتى 50%"
-        subtitle="ستايلات يومية للدوام والمشاوير"
-        image="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1600&q=80"
-        onClick={() => openCatalog("الكل")}
-      />
-
-      <ProductRail
-        title="مختارات X.N.D"
-        subtitle="قطع جديدة تضيفها لسلتك بسرعة"
-        products={products.slice(4, 8)}
-        openProduct={openProduct}
-        wishlist={wishlist}
-        toggleWishlist={toggleWishlist}
-        addToCart={addToCart}
-      />
-
-      <section className="brand-strip">
-        <h2>تسوق حسب الماركة</h2>
-        <div>
-          {brandTiles.map((brand) => (
-            <button key={brand}>{brand}</button>
+        <section className="home-category-rail" aria-label="الأقسام">
+          {homeCategories.map((item) => (
+            <button key={item.title} onClick={() => openCatalog(item.category)}>
+              <img src={item.image} alt="" />
+              <span>{item.title}</span>
+            </button>
           ))}
-        </div>
-      </section>
+        </section>
 
-      <PromoBanner
-        title="تخفيضات موفقة"
-        subtitle="منتجات مختارة بأسعار أقل"
-        image="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?auto=format&fit=crop&w=1600&q=80"
-        onClick={() => openCatalog("الكل")}
-      />
+        <PromoBanner
+          title="فوز أو خسارة، الدعم مستمر"
+          subtitle="خصومات على القمصان الرياضية والأحذية"
+          image="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1600&q=80"
+          onClick={() => openCatalog("ملابس رياضية")}
+          compact
+        />
 
-      <section className="story-grid">
-        <article>
-          <img
-            src="https://images.unsplash.com/photo-1506629905607-d9d297d96d4b?auto=format&fit=crop&w=800&q=80"
-            alt=""
-          />
-          <strong>أزياء العطلة</strong>
-        </article>
-        <article>
-          <img
-            src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80"
-            alt=""
-          />
-          <strong>إطلالة نهاية الأسبوع</strong>
-        </article>
-      </section>
+        <ShoeShowcase openCatalog={openCatalog} />
+
+        <EditorialRail openCatalog={openCatalog} />
+
+        <ProductRail
+          title="استرداد نقدي 30% على الملابس والأحذية الرجالية"
+          subtitle="مختارات عليها طلب"
+          products={expandedProducts.slice(0, 6)}
+          openProduct={openProduct}
+          openCatalog={openCatalog}
+          wishlist={wishlist}
+          toggleWishlist={toggleWishlist}
+          addToCart={addToCart}
+          dense
+        />
+
+        <BrandStrip openCatalog={openCatalog} />
+
+        <ProductRail
+          title="وصل حديثا"
+          subtitle="ستايلات يومية للدوام والمشاوير"
+          products={expandedProducts.slice(4, 10)}
+          openProduct={openProduct}
+          openCatalog={openCatalog}
+          wishlist={wishlist}
+          toggleWishlist={toggleWishlist}
+          addToCart={addToCart}
+          dense
+        />
+
+        <PromoBanner
+          title="تخفيضات موفقة"
+          subtitle="منتجات مختارة بأسعار أقل"
+          image="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=80"
+          onClick={() => openCatalog("الكل")}
+        />
+
+        <section className="story-grid">
+          {editorialTiles.map((item) => (
+            <article key={item.title} onClick={() => openCatalog("الكل")} role="button" tabIndex="0">
+              <img src={item.image} alt="" />
+              <strong>{item.title}</strong>
+            </article>
+          ))}
+        </section>
+      </div>
 
       <HomeFooter />
     </section>
   );
 }
 
-function ProductRail({ title, subtitle, products, openProduct, wishlist, toggleWishlist, addToCart }) {
+function ProductRail({ title, subtitle, products, openProduct, openCatalog, wishlist, toggleWishlist, addToCart, dense = false }) {
   return (
-    <section className="home-section">
+    <section className={`home-section ${dense ? "dense" : ""}`}>
       <div className="home-section-title">
         <div>
           <h2>{title}</h2>
           <p>{subtitle}</p>
         </div>
-        <button>اعرض الكل</button>
+        <button onClick={() => openCatalog?.("الكل")}>اعرض الكل</button>
       </div>
       <div className="home-product-rail">
         {products.map((product) => (
@@ -685,9 +736,9 @@ function ProductRail({ title, subtitle, products, openProduct, wishlist, toggleW
   );
 }
 
-function PromoBanner({ title, subtitle, image, onClick }) {
+function PromoBanner({ title, subtitle, image, onClick, compact = false }) {
   return (
-    <section className="home-promo" onClick={onClick} role="button" tabIndex="0">
+    <section className={`home-promo ${compact ? "compact" : ""}`} onClick={onClick} role="button" tabIndex="0">
       <img src={image} alt="" />
       <div>
         <h2>{title}</h2>
@@ -696,6 +747,91 @@ function PromoBanner({ title, subtitle, image, onClick }) {
           event.stopPropagation();
           onClick?.();
         }}>تسوق الآن</button>
+      </div>
+    </section>
+  );
+}
+
+function ShoeShowcase({ openCatalog }) {
+  return (
+    <section className="shoe-showcase">
+      <div className="home-section-title">
+        <div>
+          <h2>أشهر تشكيلات الأحذية</h2>
+          <p>اختيارات رياضية وكاجوال للرجال</p>
+        </div>
+        <button onClick={() => openCatalog("الكل")}>اعرض الكل</button>
+      </div>
+      <div className="shoe-rail">
+        {shoeTiles.map((shoe) => (
+          <button key={shoe.name} onClick={() => openCatalog("الكل")}>
+            <span>{shoe.brand}</span>
+            <img src={shoe.image} alt="" />
+            <strong>{shoe.name}</strong>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function EditorialRail({ openCatalog }) {
+  const brands = [
+    {
+      name: "Urban",
+      image: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80",
+    },
+    {
+      name: "Apex",
+      image: "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80",
+    },
+    {
+      name: "Runner",
+      image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80",
+    },
+    {
+      name: "Denim Co",
+      image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80",
+    },
+    {
+      name: "Coast",
+      image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+    },
+  ];
+
+  return (
+    <section className="editorial-rail">
+      <div className="home-section-title">
+        <div>
+          <h2>ماركات عليها طلب</h2>
+          <p>صور كبيرة مثل واجهة المتاجر الاحترافية</p>
+        </div>
+      </div>
+      <div>
+        {brands.map((brand) => (
+          <button key={brand.name} onClick={() => openCatalog("الكل")}>
+            <img src={brand.image} alt="" />
+            <strong>{brand.name}</strong>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function BrandStrip({ openCatalog }) {
+  return (
+    <section className="brand-strip">
+      <div className="home-section-title">
+        <div>
+          <h2>أشهر الماركات</h2>
+          <p>تصفح حسب العلامة</p>
+        </div>
+      </div>
+      <div>
+        {brandTiles.map((brand) => (
+          <button key={brand} onClick={() => openCatalog("الكل")}>{brand}</button>
+        ))}
       </div>
     </section>
   );
@@ -1013,7 +1149,7 @@ function SearchOverlay({ searchTerm, setSearchTerm, onClose, onSubmit }) {
         </form>
       </div>
       <nav className="search-tabs" aria-label="نوع البحث">
-        {["الكل", "النساء", "الرجال", "الأطفال"].map((tab) => (
+        {["الكل", "رجال", "ملابس", "أحذية"].map((tab) => (
           <button className={tab === "الكل" ? "active" : ""} key={tab}>
             {tab}
           </button>
@@ -1244,10 +1380,12 @@ function TopStrip() {
   );
 }
 
-function Header({ query, setQuery, cartCount }) {
+function Header({ query, setQuery, cartCount, openCatalog }) {
+  const desktopLinks = ["ملابس", "أحذية", "رياضة", "اوتلت", "ماركات"];
+
   return (
     <header className="site-header">
-      <button className="icon-button" aria-label="القائمة">
+      <button className="icon-button" aria-label="القائمة" onClick={() => openCatalog("الكل")}>
         <Menu size={22} />
       </button>
       <a className="logo" href="/">
@@ -1262,12 +1400,11 @@ function Header({ query, setQuery, cartCount }) {
         />
       </div>
       <nav className="header-links">
-        <a href="/">نساء</a>
-        <a className="active" href="/">
-          رجال
-        </a>
-        <a href="/">أطفال</a>
-        <a href="/">ماركات</a>
+        {desktopLinks.map((item, index) => (
+          <button className={index === 0 ? "active" : ""} key={item} onClick={() => openCatalog("الكل")}>
+            {item}
+          </button>
+        ))}
       </nav>
       <button className="icon-button" aria-label="الحساب">
         <User size={21} />
@@ -1303,8 +1440,8 @@ function MobileHeader({ query, setQuery, cartCount, onMenuOpen, onSearchFocus, s
         </a>
       </div>
       <nav className="mobile-main-nav" aria-label="روابط رئيسية">
-        {["موضة", "الرياضة", "ركن الجمال", "اوتلت", "الأطفال", "بريميوم"].map((item) => (
-          <button className={item === "الرياضة" ? "active" : ""} key={item}>
+        {["ملابس", "أحذية", "رياضة", "اوتلت", "ماركات", "تخفيضات"].map((item) => (
+          <button className={item === "رياضة" ? "active" : ""} key={item}>
             {item}
           </button>
         ))}
@@ -1339,7 +1476,7 @@ function MobileMenu({ onClose, onCategorySelect }) {
         <div className="menu-department-row">
           <button>
             <ChevronDown size={14} />
-            النساء
+            الرجال
           </button>
           <h2>الأقسام</h2>
         </div>
