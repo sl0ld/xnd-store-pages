@@ -1,3 +1,3 @@
-# X.N.D
+# sniline
 
-Local project workspace for the X.N.D web store.
+Local project workspace for the sniline web store.

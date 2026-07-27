@@ -1028,16 +1028,16 @@ function HomeFooter() {
   const groups = [
     ["خدمة العملاء", "تواصل معنا", "تتبع الطلب", "الإرجاع والاستبدال", "الأسئلة الشائعة"],
     ["تسوق", "ملابس", "أحذية", "شنط", "ماركات"],
-    ["عن X.N.D", "من نحن", "الخصوصية", "الشروط", "الوظائف"],
+    ["عن sniline", "من نحن", "الخصوصية", "الشروط", "الوظائف"],
     ["تابعنا", "Instagram", "TikTok", "Snapchat", "X"],
   ];
 
   return (
     <footer className="home-footer">
       <div className="footer-seo">
-        <h2>X.N.D متجر أزياء سعودي</h2>
+        <h2>sniline متجر أزياء سعودي</h2>
         <p>
-          تسوق أحدث الملابس والأحذية والاكسسوارات من X.N.D. عروض يومية، توصيل سريع داخل
+          تسوق أحدث الملابس والأحذية والاكسسوارات من sniline. عروض يومية، توصيل سريع داخل
           السعودية، وخيارات سهلة للبحث حسب القسم والماركة والسعر.
         </p>
       </div>
@@ -1052,7 +1052,7 @@ function HomeFooter() {
         ))}
       </div>
       <div className="footer-bottom">
-        <span>X.N.D</span>
+        <span>sniline</span>
         <small>الدفع الآمن | مدى | فيزا | ماستر كارد</small>
       </div>
     </footer>
@@ -1107,7 +1107,7 @@ function AccountView() {
       <p>سجل الدخول لمتابعة الطلبات والعناوين والمفضلة.</p>
       <div className="account-card">
         <User size={30} />
-        <strong>مرحبا بك في X.N.D</strong>
+        <strong>مرحبا بك في sniline</strong>
         <button>تسجيل الدخول</button>
       </div>
     </section>
@@ -1184,7 +1184,7 @@ function SearchOverlay({ searchTerm, setSearchTerm, onClose, onSubmit }) {
               ))}
             </div>
             <div className="search-ad">
-              <strong>X.N.D</strong>
+              <strong>sniline</strong>
               <span>مختارات العناية بالستايل</span>
               <button onClick={() => onSubmit("ملابس")}>تسوق الآن</button>
             </div>
@@ -1335,7 +1335,7 @@ function ProductDetail({ product, wishlist, toggleWishlist, addToCart, onBack })
           <section className="detail-block">
             <h2>الوصف</h2>
             <p>
-              قطعة يومية مختارة بعناية من X.N.D، مناسبة للدوام والمشاوير والكاجوال.
+              قطعة يومية مختارة بعناية من sniline، مناسبة للدوام والمشاوير والكاجوال.
               القماش مريح، والقصة عملية، وتقدر تنسقها بسهولة مع باقي القطع.
             </p>
           </section>
@@ -1389,7 +1389,7 @@ function Header({ query, setQuery, cartCount, openCatalog }) {
         <Menu size={22} />
       </button>
       <a className="logo" href="/">
-        X.N.D
+        sniline
       </a>
       <div className="search-box">
         <Search size={19} />
@@ -1422,7 +1422,7 @@ function MobileHeader({ query, setQuery, cartCount, onMenuOpen, onSearchFocus, s
     <header className="mobile-header">
       <div className="mobile-app-strip">
         <button aria-label="إغلاق">×</button>
-        <strong>تسوق أسرع مع تطبيق X.N.D</strong>
+        <strong>تسوق أسرع مع تطبيق sniline</strong>
         <a href="/">افتح</a>
       </div>
       <div className="mobile-actions">
@@ -1436,7 +1436,7 @@ function MobileHeader({ query, setQuery, cartCount, onMenuOpen, onSearchFocus, s
           <Search size={18} />
         </div>
         <a className="mobile-logo-inline" href="/">
-          X.N.D
+          sniline
         </a>
       </div>
       <nav className="mobile-main-nav" aria-label="روابط رئيسية">
@@ -1471,7 +1471,7 @@ function MobileMenu({ onClose, onCategorySelect }) {
           <button aria-label="إغلاق القائمة" onClick={onClose}>
             <X size={22} />
           </button>
-          <strong>X.N.D</strong>
+          <strong>sniline</strong>
         </div>
         <div className="menu-department-row">
           <button>
